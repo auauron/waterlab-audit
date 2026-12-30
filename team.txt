@@ -1,7 +1,8 @@
 WaterLab team audit · https://auauron.github.io/waterlab-audit/
-QA review · 31 Dec 2026 · Sprint 3 · 20 of 24 tickets Done · 564 automated tests passed
+Earlier QA review · 31 Dec 2026 · Sprint 3 · 20 of 24 tickets Done · 564 automated tests passed
 18 scenarios · 15 passed · 2 defects · 1 unfinished story. Demo data only.
 Start with WL-34 (Yosef), WL-35 (Lance) and WL-28 (Dominic). All leads and reviewers are suggestions. Deferred leads coordinate scope only.
+WL-01 passed on merged code with demo data. WL-05, WL-09 and WL-24 still need measurements or output checks.
 QA report · https://auauron.github.io/waterlab-audit/quality/
 
 AI rules
@@ -13,70 +14,71 @@ AI rules
 6. Test with isolated sample data. Keep secrets, personal records and private links out of prompts and reports. Never test against a live database.
 7. Report changed files, tests and evidence. Mark each criterion passed, failed or untested. Get explicit permission before committing, pushing, merging, publishing or updating Jira.
 8. Use the published task status. Skip Fixed and Deferred items. For Partial items, work only on the remaining checks. For Decision items, clarify scope before coding. Local checks do not change team status.
+9. Keep the original pass conditions when summarizing. Match each one to evidence on the merged version. Record missing checks and separate related improvements. A merged PR or closed ticket alone cannot prove a fix.
 
 Tasks by suggested lead
 
 ## Ahron
 
-WL-01 · Partial · High · Profile repeated work during navigation
+WL-01 · Fixed · High · Verify staff identity once per request
 Lead — Ahron | Review — Ilon | SCRUM-33 · Done
-Navigation now loads fewer links in advance. Ahron should trace repeated session reads across page changes and compare warm and first visits. Retain all role checks. Use WL-08 for load testing.
+Each Records search now verifies the staff session once and reuses that identity for permissions and data access within that request only. All six tested searches and lookups used one session check each. Separate users, disabled accounts, denied access, audit history and section restrictions were checked with demo data. See WL-05 for navigation.
 Screens — 43
 
 WL-22 · Partial · High · Finish Edit Records scope and audit checks
 Lead — Ahron | Review — Ilon | SCRUM-46 · Done
-The finder and customer editor are live. Confirm request and result editor scope separately. Test unchanged values, per-field history and rollback on failed audit writes.
+The finder and customer editor are live. Confirm ownership and scope for each editor, including requests and results. SCRUM-46 covers audit behavior. Test permitted edits, unchanged values, protected per-field history and rollback after an audit failure.
 Screens — 34a, 34, 34b, 33
 
-WL-06 · Open · Medium · Check navigation when a request is interrupted
+WL-06 · Open · Medium · Check interrupted background navigation
 Lead — Ahron | Review — Yosef | SCRUM-33 · Done
-Verify fast navigation and normal sign-in behavior. Report technical diagnostics privately.
+Separate cancelled background loads from failed user actions during fast navigation. Check valid and expired sessions, sign-out and role restrictions. Confirm repeated errors have stopped. Keep diagnostics private.
 Screens — 00, 43
 
 WL-15 · Open · Medium · Review design changes against current acceptance criteria
 Lead — Ahron | Review — Yosef | SCRUM-52 · Done
-Use the comparison gallery to locate changes. Retain additions that support the workflow. Record a criterion, observed problem or team decision before requesting any redesign.
+Use the gallery to check each implemented screen, including spacing and controls. Record the reference and the criterion, observed issue or team decision for each change. Keep agreed sprint additions. Treat Figma and LinProto as guides.
 
 WL-19 · Partial · Medium · Finish verification and audit UI checks
 Lead — Ahron | Review — Ilon | SCRUM-58 · Done
-Verification, approval, return and denied access worked. Check empty and populated views, filter wrapping, navigation focus and the account menu at laptop width.
+Screens 30, 31 and 33. Verification, approval, return and denied access passed. Check populated and empty states, filter wrapping, active links, keyboard focus and account menu placement at laptop width.
 Screens — 30, 31, 33
 
 WL-23 · Deferred · High · Agree scope for Users & Roles
 Lead — Ahron | Review — Ilon | Confirm scope
-Scope lead only. Confirm ownership and criteria for the list, adding an account and editing it. Include role restrictions and audit coverage before implementation.
+Scope lead only. Confirm ownership and criteria for the admin-only list, adding and editing accounts, role restrictions and audit history before implementation.
 Screens — 35, 35a, 35b
 
-WL-09 · Fixed · Medium · Restore visible verified reports in print
+WL-09 · Partial · Medium · Verify report print layout on A4
 Lead — Ahron | Review — Dominic | SCRUM-47 · Done
-The shared print fix landed. A verified physical/chemical PDF rendered one page with saved values and signatories. Other output variants remain under WL-10.
+A verified physical/chemical report showed saved values and signatures on one US Letter page. Check the actual report on A4 for page breaks, signatures and wide tables. Ensure controls and drafts stay hidden. Coordinate with Lance on WL-10.
 Screens — 23, 24, 24a
 
 WL-20 · Fixed · Medium · Document the supported production build
 Lead — Ahron | Review — Dominic | Confirm scope
-The project guide specifies the default production build. The build and lint passed. Repeat dialog checks after changes to shared controls or build tooling.
+The guide documents the supported default build. Production build, lint and earlier mouse checks passed. If the team requires Webpack, verify styling and retest confirmation dialogs with mouse and keyboard.
 Screens — 21, 22
 
 ## Ashley
 
-WL-03 · Partial · High · Finish worklist pagination and retest scale
+WL-03 · Partial · High · Load only the visible analyst worklist rows
 Lead — Ashley | Review — Ilon | SCRUM-68 · Done
-Query improvements landed. Verify that only visible rows and totals are fetched. Repeat the large worklist test for both sections. Previous payload sizes are a baseline only.
+Query improvements landed. Limit the database query to visible rows and required totals. Test ordering, filters, separate sections and combined requests. Compare the previous 19.51 MB page at 10,000 requests with the new size.
 Screens — 20, 20b
 
 WL-12 · Open · High · Correct received and submitted dates
 Lead — Ashley | Review — Lance | SCRUM-42 · Done
-The worklist showed the sample date under Received. The request detail showed receipt the next day. Result entry showed a submission date before submission. Use distinct dates and confirm both sections and later rounds.
+Test a sample received the day after collection. The worklist used the sample date and result entry showed a premature submission date. Show actual receipt and leave submission blank until results exist. Check both sections and resubmissions.
 Screens — 20, 20b, 21, 22
 
 WL-31 · Decision · High · Document the combined verification decision
 Lead — Ashley | Review — Ilon | SCRUM-62 · Done
-SCRUM-62 is Done. Record the agreed distinction between one combined ID and separate sample IDs. Check both cases before proposing changes. This is a clarification only.
+SCRUM-62 is Done. Confirm the agreed rule with the team because the title and written criteria differ. Compare separate sample IDs with one combined legacy ID. Check each section independently before proposing changes.
 Screens — 31, 31b
 
 WL-18 · Partial · Medium · Finish analyst worklist and entry checks
 Lead — Ashley | Review — Dominic | SCRUM-68 · Done
-Label ID is present. Confirm seven-day scope and test keyboard and mouse interaction in both result dialogs. Track date corrections under WL-12.
+Screens 20–22. Label ID is present. Confirm the seven-day range and date labels against the criteria. Check both result dialogs by keyboard and mouse. See WL-12 for dates.
 Screens — 20, 20b, 21, 22
 
 WL-33 · Open · Medium · Check recovery after a lost submission
@@ -98,12 +100,12 @@ Screens — 20, 20b
 
 WL-02 · Open · High · Avoid a second request on initial Records load
 Lead — Dominic | Review — Ahron | SCRUM-41 · Done
-Records still loads results after the page opens. Measure the first usable row with server-loaded results. Preserve fresh filters, pagination, role checks, the timeout and Retry. Coordinate with Yosef on WL-37.
+Load the first Records results on the server without repeating the search on page open. Time the first usable row. Keep live filters, date validation, page changes, access checks and the 10-second timeout with Retry. WL-37 covers a second manual search.
 Screens — 02, 37, 41
 
 WL-08 · Open · High · Repeat the performance checks under concurrent load
 Lead — Dominic | Review — Ilon | SCRUM-41 · Done
-Run five staff workflows with 1,000 customers and 10,000 requests. Record first and warm timings, search failures, payload sizes and session reads. Record any deployment differences.
+Repeat five staff workflows across roles with 1,000 customers and 10,000 requests. Measure time to usable content on first and repeat visits, search failures, payload sizes and session reads. Record deployment differences.
 Screens — 02, 37
 
 WL-21 · Fixed · High · Build the administrator dashboard
@@ -115,7 +117,7 @@ Screens — 29
 
 WL-32 · Partial · Medium · Confirm income export and print acceptance
 Lead — Ilon | Review — Dominic | SCRUM-71 · In Review
-Excel and branded PDF matched the displayed amount. A reversed range blocked both actions. Confirm format and watermark scope with the client. Retest zero-value export and forced download failure.
+Excel and branded PDF matched the displayed amount. A reversed range blocked both. Confirm format and watermark scope with the client. Verify filter consistency, branding, totals, empty output and recovery from a failed download.
 Screens — 32
 
 WL-38 · Decision · Medium · Reconcile income filter requirements
@@ -125,17 +127,17 @@ Screens — 32
 
 WL-04 · Partial · High · Measure the lab query improvements
 Lead — Ilon | Review — Ashley | SCRUM-31 · Done
-Worklist query changes landed. Compare both sections at scale, including ordering, labels and staff names. Share before and after timings with Ashley.
+Review both sections at the same scale. Compare query plans and timings, batch staff names for visible rows and measure any proposed index before and after. Preserve totals, ordering, labels and staff access. Share results with Ashley.
 Screens — 20, 20b
 
 WL-14 · Partial · High · Finish transition checks for combined sections
 Lead — Ilon | Review — Ahron | SCRUM-69 · Done
-Correction, two rounds, approval and a single release after concurrent attempts passed. Check the combined and separate workflows after WL-31. Track stale queue behavior under WL-35.
+Correction, two rounds, approval and one release after concurrent attempts passed. Check reviewer names and times, flagged fields, both combined sections, separate requests, audit history and prevention of early verification. See WL-31 and WL-35.
 Screens — 31, 31b, 31m, 31bm
 
-WL-24 · Fixed · Medium · Implement income filters and totals
+WL-24 · Partial · Medium · Verify income filters, totals and branded export
 Lead — Ilon | Review — Dominic | SCRUM-70 · Done
-Date, analysis and ownership filters are implemented. An empty month showed zero. Six demo payments reconciled to ₱3,480, including one legacy combined receipt. See WL-32 for exports and WL-38 for wider scope.
+Six demo payments reconciled to ₱3,480, including one combined receipt. An empty month showed zero. A branded PDF matched the report. Verify date, analysis and ownership filters separately and together against saved payments and the exported totals. See WL-32 and WL-38.
 Screens — 32
 
 WL-25 · Deferred · Medium · Confirm future scope for Tests by Parameter
@@ -150,7 +152,7 @@ Screens — 38
 
 WL-29 · Deferred · Medium · Clarify price maintenance and the passcode screen
 Lead — Ilon | Review — Ahron | SCRUM-34 · Done
-Scope lead only. Confirm scope and owner. Price calculation and price editing have separate requirements.
+Scope lead only. Pricing calculations exclude editing. Permission alone does not define an editor. Confirm ownership and approval before checking the prompt and role restrictions.
 Screens — 39, 39m
 
 ## Lance
@@ -160,24 +162,24 @@ Lead — Lance | Review — Ilon | SCRUM-65 · Done
 Open the same eligible request in two demo sessions and submit both. Only one release was saved, but the losing list still showed Ready. Refresh the list after a status change. Retest both tabs with one release and one audit event.
 Screens — 15
 
-WL-10 · Partial · High · Retest the remaining final report PDFs
+WL-10 · Partial · High · Check all four final report outputs
 Lead — Lance | Review — Dominic | SCRUM-66 · Done
-Physical/chemical passed. From Release, check bacteriological and both sections of a combined request on A4. Compare saved values and verification, inspect clipping and confirm unverified reports stay blocked.
+From Release, print physical/chemical, bacteriological and each section of a combined request on A4. The single physical/chemical example passed on Letter. Compare each PDF with saved values, customer and verification details. Check for clipping or blank pages and block unverified requests.
 Screens — 15, 23, 24, 24a
 
 WL-11 · Partial · High · Verify slow report recovery
 Lead — Lance | Review — Ahron | SCRUM-66 · Done
-The timeout and recovery screen are implemented. Force a generation error and a delay past 15 seconds. Confirm Retry works without changing saved data.
+Timeout and recovery controls are present. Force a failure and a delay beyond 15 seconds. Confirm a clear error and successful Retry with no saved data changes. Measure the five-second output target separately.
 Screens — 15, 24
 
 WL-17 · Partial · Medium · Finish the payment, label and release review
 Lead — Lance | Review — Yosef | SCRUM-45 · Done
-A new sample, underpayment rejection, payment, two label previews, receipt action and side-by-side release form passed. Check split payments and physical label dimensions on the intended printer.
+Screens 12–15. Sample intake, payment, underpayment rejection, label previews, receipt action and side-by-side release passed. Check split payments, printing, physical label dimensions and the two-column form at laptop width.
 Screens — 12, 13, 14, 15
 
 WL-13 · Fixed · High · Show the saved request timeline
 Lead — Lance | Review — Ashley | SCRUM-67 · Done
-The record now shows receipt, payment, both submission rounds, correction, approval and release. Missing times are explicitly marked. Verified with a corrected request.
+A corrected request showed recorded receipt, payment, test start, both submission rounds, correction, approval and release. Missing times were labeled without inventing dates.
 Screens — 16
 
 WL-30 · Deferred · Medium · Agree on both customer feedback screens
@@ -212,9 +214,9 @@ Lead — Yosef | Review — Lance | SCRUM-49 · Done
 Compare screens 10, 11 and 12a with the team. Check above-the-fold actions, recent customers, search and the extra queues. Confirm whether Customer Feedback belongs in this sprint.
 Screens — 10, 11, 12a, 18
 
-WL-05 · Fixed · Medium · Reduce background requests from dashboard rows
+WL-05 · Partial · Medium · Measure dashboard prefetch and next-click time
 Lead — Yosef | Review — Ahron | SCRUM-52 · Done
-Selective prefetch is in place for dashboard rows and navigation. Shared row-link tests pass. Ahron handled the shared change. Track remaining measurements separately under WL-01 and WL-08.
+Selective loading and row-link tests passed. Repeat the same dashboard journey against the baseline of 18 background loads. Record background requests, session reads and next-click time before and after. Keep useful preloading where it improves navigation.
 Screens — 10
 
 ## Unassigned
