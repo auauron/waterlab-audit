@@ -1,8 +1,8 @@
 WaterLab team audit · https://auauron.github.io/waterlab-audit/
-Earlier QA review · 31 Dec 2026 · Sprint 3 · 20 of 24 tickets Done · 564 automated tests passed
+Earlier QA review · 31 Dec 2026 · Sprint 3 · original sprint snapshot · 564 automated tests passed
 18 scenarios · 15 passed · 2 defects · 1 unfinished story. Demo data only.
-Start with WL-34 (Yosef), WL-35 (Lance) and WL-28 (Dominic). All leads and reviewers are suggestions. Deferred leads coordinate scope only.
-WL-01 passed on merged code with demo data. WL-05, WL-09 and WL-24 still need measurements or output checks.
+Start with WL-37 (Dominic), WL-35 (Lance) and WL-28 (Dominic). All leads and reviewers are suggestions. Deferred leads coordinate scope only.
+Desktop QA covers all 24 routes. WL-34 concerns legacy demo data only. WL-01 passed on merged code with demo data. WL-05, WL-09 and WL-24 still need measurements or output checks.
 QA report · https://auauron.github.io/waterlab-audit/quality/
 
 AI rules
@@ -41,7 +41,7 @@ Use the gallery to check each implemented screen, including spacing and controls
 
 WL-19 · Partial · Medium · Finish verification and audit UI checks
 Lead — Ahron | Review — Ilon | SCRUM-58 · Done
-Screens 30, 31 and 33. Verification, approval, return and denied access passed. Check populated and empty states, filter wrapping, active links, keyboard focus and account menu placement at laptop width.
+Queue test types fit. Pending results show Reviewer. All nine audit filters fit at 1280 px and stay readable while loading. Retest keyboard focus, account menu placement, long remarks and empty states.
 Screens — 30, 31, 33
 
 WL-23 · Deferred · High · Agree scope for Users & Roles
@@ -88,6 +88,16 @@ Screens — 42
 
 ## Dominic
 
+WL-34 · Open · Medium · Confirm scope for legacy demo records
+Lead — Dominic | Review — Yosef | SCRUM-41 · Done
+Legacy demo only. Current intake creates separate PC and BC IDs. Verify that each current ID shows the right type. Only pursue the older single-ID mismatch if historical support is required.
+Screens — 02, 37
+
+WL-37 · Open · High · Prevent stale results and duplicate searches
+Lead — Dominic | Review — Ahron | SCRUM-41 · Done
+Block stale View actions while results load. With a delayed search for a missing name, an old request still opens. Avoid duplicate requests when pressing Search after automatic results. Preserve Retry and changed filters.
+Screens — 02, 37
+
 WL-36 · Decision · High · Confirm which open returns the dashboard counts
 Lead — Dominic | Review — Ahron | SCRUM-53 · In Review
 The card counts unresolved returns since Monday. Confirm whether older open returns should count. Test an older return, one from this week and a resolved item. Match the label, count and linked list to the agreed rule.
@@ -116,7 +126,7 @@ Screens — 29
 ## Ilon
 
 WL-32 · Partial · Medium · Confirm income export and print acceptance
-Lead — Ilon | Review — Dominic | SCRUM-71 · In Review
+Lead — Ilon | Review — Dominic | SCRUM-71 · Done
 Excel and branded PDF matched the displayed amount. A reversed range blocked both. Confirm format and watermark scope with the client. Verify filter consistency, branding, totals, empty output and recovery from a failed download.
 Screens — 32
 
@@ -189,20 +199,12 @@ Screens — 18, 18a
 
 ## Yosef
 
-WL-34 · Open · High · Show both test types in Records Search
-Lead — Yosef | Review — Dominic | SCRUM-41 · Done
-Search a legacy combined request, then open View. The list says Bacteriological while the detail shows both tests. Show both sections in the list. Verify single-section labels, both filters and one row per request.
-Screens — 02, 37
 
 WL-27 · Partial · Medium · Complete dashboard links across roles
-Lead — Yosef | Review — Ahron | SCRUM-51 · In Review
+Lead — Yosef | Review — Ahron | SCRUM-51 · Done
 Receiving cards now open filtered records. Yosef should coordinate with Dominic on Admin and Analyst links. Verify matching counts, removable filters and denied access with no records shown.
 Screens — 10, 20, 29
 
-WL-37 · Open · Medium · Avoid duplicate Records searches
-Lead — Yosef | Review — Ahron | SCRUM-41 · Done
-Type a request ID, wait for results and press Search without changing anything. Two identical requests ran. Confirm refresh behavior with Dominic. Reuse fresh results when appropriate and preserve Retry and changed filters.
-Screens — 02, 37
 
 WL-07 · Open · Medium · Show immediate sidebar navigation feedback
 Lead — Yosef | Review — Ahron | SCRUM-52 · Done
