@@ -2,7 +2,7 @@ WaterLab team audit · https://auauron.github.io/waterlab-audit/
 Earlier QA review · 31 Dec 2026 · Sprint 3 · original sprint snapshot · 564 automated tests passed
 18 scenarios · 15 passed · 2 defects · 1 unfinished story. Demo data only.
 Start with WL-37 (Dominic), WL-35 (Lance) and WL-28 (Dominic). All leads and reviewers are suggestions. Deferred leads coordinate scope only.
-Desktop QA covers all 24 routes. WL-34 concerns legacy demo data only. WL-01 passed on merged code with demo data. WL-05, WL-09 and WL-24 still need measurements or output checks.
+Desktop QA covers all 24 routes. WL-34 concerns legacy demo data only. WL-01 passed on merged code with demo data. 9 fixed · 14 partial · 6 open · 4 decisions · 5 deferred. WL-06 and WL-19 passed. WL-15 and WL-22 still need confirmation.
 QA report · https://auauron.github.io/waterlab-audit/quality/
 
 AI rules
@@ -27,21 +27,21 @@ Screens — 43
 
 WL-22 · Partial · High · Finish Edit Records scope and audit checks
 Lead — Ahron | Review — Ilon | SCRUM-46 · Done
-The finder and customer editor are live. Confirm ownership and scope for each editor, including requests and results. SCRUM-46 covers audit behavior. Test permitted edits, unchanged values, protected per-field history and rollback after an audit failure.
+Customer edits, unchanged values, stale and unauthorized writes checked. In temporary tables a failed audit insert rolled back the edit. Two changed fields produced two history entries. Confirm request and result editing authority and reverification rules before extending scope.
 Screens — 34a, 34, 34b, 33
 
-WL-06 · Open · Medium · Check interrupted background navigation
+WL-06 · Fixed · Medium · Check interrupted background navigation
 Lead — Ahron | Review — Yosef | SCRUM-33 · Done
-Separate cancelled background loads from failed user actions during fast navigation. Check valid and expired sessions, sign-out and role restrictions. Confirm repeated errors have stopped. Keep diagnostics private.
+Three interrupted navigations reached the intended page. Canceled requests were distinguishable from failures. Expired cookies, sign-out and revoked sessions returned to login. A denied role saw no records. Local desktop checks passed.
 Screens — 00, 43
 
-WL-15 · Open · Medium · Review design changes against current acceptance criteria
+WL-15 · Partial · Medium · Review design changes against current acceptance criteria
 Lead — Ahron | Review — Yosef | SCRUM-52 · Done
-Use the gallery to check each implemented screen, including spacing and controls. Record the reference and the criterion, observed issue or team decision for each change. Keep agreed sprint additions. Treat Figma and LinProto as guides.
+Reviewed all 24 routes with desktop captures, saved screen references and selected acceptance criteria. Confirm current Figma changes and remaining team decisions.
 
-WL-19 · Partial · Medium · Finish verification and audit UI checks
+WL-19 · Fixed · Medium · Finish verification and audit UI checks
 Lead — Ahron | Review — Ilon | SCRUM-58 · Done
-Queue test types fit. Pending results show Reviewer. All nine audit filters fit at 1280 px and stay readable while loading. Retest keyboard focus, account menu placement, long remarks and empty states.
+Queue filtering and empty states, reviewer labels, long remarks and account menu placement passed. Audit filters fit one row at 1280 px. Keyboard focus now stays on the selected event after filtering and Back. Clear resets All.
 Screens — 30, 31, 33
 
 WL-23 · Deferred · High · Agree scope for Users & Roles
@@ -49,9 +49,9 @@ Lead — Ahron | Review — Ilon | Confirm scope
 Scope lead only. Confirm ownership and criteria for the admin-only list, adding and editing accounts, role restrictions and audit history before implementation.
 Screens — 35, 35a, 35b
 
-WL-09 · Partial · Medium · Verify report print layout on A4
+WL-09 · Fixed · Medium · Verify report print layout on A4
 Lead — Ahron | Review — Dominic | SCRUM-47 · Done
-A verified physical/chemical report showed saved values and signatures on one US Letter page. Check the actual report on A4 for page breaks, signatures and wide tables. Ensure controls and drafts stay hidden. Coordinate with Lance on WL-10.
+The verified Physical/Chemical sample fit one A4 page with both sign-offs, all results and no controls. An unverified sample was blocked. See WL-10 for additional report layouts and long tables.
 Screens — 23, 24, 24a
 
 WL-20 · Fixed · Medium · Document the supported production build
@@ -81,16 +81,16 @@ Lead — Ashley | Review — Dominic | SCRUM-68 · Done
 Screens 20–22. Label ID is present. Confirm the seven-day range and date labels against the criteria. Check both result dialogs by keyboard and mouse. See WL-12 for dates.
 Screens — 20, 20b, 21, 22
 
-WL-33 · Open · Medium · Check recovery after a lost submission
+WL-33 · Partial · Medium · Check recovery after a lost submission
 Lead — Ashley | Review — Ahron | SCRUM-42 · Done
-An interrupted request showed a general reload screen. Reproduce network interruption and a rejected save separately. Check retained values and retry behavior before deciding whether changes are required.
+The rejected submission test preserves analyst edits. Reproduce interrupted network delivery separately and check retained values and retry behavior.
 Screens — 42
 
 ## Dominic
 
-WL-34 · Open · Medium · Confirm scope for legacy demo records
+WL-34 · Decision · Medium · Confirm scope for legacy demo records
 Lead — Dominic | Review — Yosef | SCRUM-41 · Done
-Legacy demo only. Current intake creates separate PC and BC IDs. Verify that each current ID shows the right type. Only pursue the older single-ID mismatch if historical support is required.
+Current intake creates separate PC and BC IDs and both display correctly. Only the older combined demo record has a list/detail mismatch. Agree whether historical support is required before changing code.
 Screens — 02, 37
 
 WL-37 · Open · High · Prevent stale results and duplicate searches
@@ -103,9 +103,9 @@ Lead — Dominic | Review — Ahron | SCRUM-53 · In Review
 The card counts unresolved returns since Monday. Confirm whether older open returns should count. Test an older return, one from this week and a resolved item. Match the label, count and linked list to the agreed rule.
 Screens — 29
 
-WL-28 · Open · Medium · Add analyst totals and pinned returns
+WL-28 · Partial · Medium · Add analyst totals and pinned returns
 Lead — Dominic | Review — Ashley | SCRUM-57 · In Progress
-The note and Fix results action appeared under submitted results. Add four counts for the active section and pin returned items with remarks. Test one return, no returns and section isolation.
+Submitted status counts, correction remarks and the Fix results action exist. Add four section totals and pin returned work. Check one return, no returns and section isolation.
 Screens — 20, 20b
 
 WL-02 · Open · High · Avoid a second request on initial Records load
@@ -127,7 +127,7 @@ Screens — 29
 
 WL-32 · Partial · Medium · Confirm income export and print acceptance
 Lead — Ilon | Review — Dominic | SCRUM-71 · Done
-Excel and branded PDF matched the displayed amount. A reversed range blocked both. Confirm format and watermark scope with the client. Verify filter consistency, branding, totals, empty output and recovery from a failed download.
+Empty and filtered workbooks, branded printing and simulated export failure passed. No file downloaded on failure. Obtain client confirmation of export format and watermark scope.
 Screens — 32
 
 WL-38 · Decision · Medium · Reconcile income filter requirements
@@ -145,9 +145,9 @@ Lead — Ilon | Review — Ahron | SCRUM-69 · Done
 Correction, two rounds, approval and one release after concurrent attempts passed. Check reviewer names and times, flagged fields, both combined sections, separate requests, audit history and prevention of early verification. See WL-31 and WL-35.
 Screens — 31, 31b, 31m, 31bm
 
-WL-24 · Partial · Medium · Verify income filters, totals and branded export
+WL-24 · Fixed · Medium · Verify income filters, totals and branded export
 Lead — Ilon | Review — Dominic | SCRUM-70 · Done
-Six demo payments reconciled to ₱3,480, including one combined receipt. An empty month showed zero. A branded PDF matched the report. Verify date, analysis and ownership filters separately and together against saved payments and the exported totals. See WL-32 and WL-38.
+Nine income workbooks matched displayed payment totals across month, year, custom dates, analysis and ownership filters, including combined filters and a zero period. Branded PDF matched the selected total. Receiving was denied. See WL-32 and WL-38 for decisions.
 Screens — 32
 
 WL-25 · Deferred · Medium · Confirm future scope for Tests by Parameter
@@ -177,9 +177,9 @@ Lead — Lance | Review — Dominic | SCRUM-66 · Done
 From Release, print physical/chemical, bacteriological and each section of a combined request on A4. The single physical/chemical example passed on Letter. Compare each PDF with saved values, customer and verification details. Check for clipping or blank pages and block unverified requests.
 Screens — 15, 23, 24, 24a
 
-WL-11 · Partial · High · Verify slow report recovery
+WL-11 · Fixed · High · Verify slow report recovery
 Lead — Lance | Review — Ahron | SCRUM-66 · Done
-Timeout and recovery controls are present. Force a failure and a delay beyond 15 seconds. Confirm a clear error and successful Retry with no saved data changes. Measure the five-second output target separately.
+A forced delay showed the 15-second timeout. Try again restored the saved report with no report-data writes. All 20 normal local PC report loads reached the sign-off area in 536–842 ms. Production performance remains unmeasured.
 Screens — 15, 24
 
 WL-17 · Partial · Medium · Finish the payment, label and release review
@@ -202,7 +202,7 @@ Screens — 18, 18a
 
 WL-27 · Partial · Medium · Complete dashboard links across roles
 Lead — Yosef | Review — Ahron | SCRUM-51 · Done
-Receiving cards now open filtered records. Yosef should coordinate with Dominic on Admin and Analyst links. Verify matching counts, removable filters and denied access with no records shown.
+Four Receiving counts matched filtered lists. Collections opened the eight payments behind the displayed amount. Analyst access was denied. Confirm the matching Admin and Analyst link rules.
 Screens — 10, 20, 29
 
 
@@ -211,9 +211,9 @@ Lead — Yosef | Review — Ahron | SCRUM-52 · Done
 Indicate which destination is pending, retain keyboard focus and clear the indicator on success, cancellation or error.
 Screens — 10
 
-WL-16 · Open · Medium · Review receiving and customer screens
+WL-16 · Partial · Medium · Review receiving and customer screens
 Lead — Yosef | Review — Lance | SCRUM-49 · Done
-Compare screens 10, 11 and 12a with the team. Check above-the-fold actions, recent customers, search and the extra queues. Confirm whether Customer Feedback belongs in this sprint.
+Receiving quick actions, recent customers, search and queues were visible. Confirm screens 10, 11 and 12a with the team and agree on feedback scope.
 Screens — 10, 11, 12a, 18
 
 WL-05 · Partial · Medium · Measure dashboard prefetch and next-click time
