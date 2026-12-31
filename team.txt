@@ -1,22 +1,25 @@
 WaterLab team audit · https://auauron.github.io/waterlab-audit/
-Earlier QA review · 31 Dec 2026 · Sprint 3 · original sprint snapshot · 564 automated tests passed
-18 scenarios · 15 passed · 2 defects · 1 unfinished story. Demo data only.
+Sprint 3 closed · 31 Dec 2026 · 24/24 Jira tickets Done
+SCRUM-57 is Done in Jira. The reviewed worklist still lacks the four section counts and pinned returns. WL-28 stays Partial.
+26 targeted tests passed for the admin dashboard, dashboard queries and analyst worklist. They do not establish that the summary strip or pinning works.
+Earlier QA review · Earlier QA snapshot · 31 Dec 2026 · 564 automated tests passed
+18 scenarios · 15 passed · 2 defects · 1 observed gap. Demo data only.
 Desktop QA covers all 24 routes. WL-34 concerns legacy demo data only. WL-01 passed on merged code with demo data. 11 fixed · 12 partial · 6 open · 4 decisions · 5 deferred. WL-06 and WL-19 passed. WL-15 and WL-22 passed for the agreed scope. Released results stay locked pending client clarification.
 QA report · https://auauron.github.io/waterlab-audit/quality/
 
 AI rules
-1. Ask for the teammate’s name or WL number if missing. Use only Sprint 3 Jira criteria and the SRS. Never assign WL notes, reviewer suggestions or SRS decisions as coding work. Skip references and closed tickets. Do not plan another sprint.
+1. Ask for the teammate’s name or WL number if missing. Sprint 3 is closed. Use Jira criteria and the SRS to review outcomes. Use Notion for team planning context. Never assign WL notes, reviewer suggestions or SRS decisions as coding work. Skip references and closed tickets. Do not plan another sprint.
 2. Read AGENTS.md first. Explain your plan and wait for approval before project actions. Ask again if scope changes.
 3. Check current code against the latest Jira acceptance criteria. If you lack access, ask for the relevant criteria with private details removed.
 4. Use Figma and LinProto as guides. Keep useful UI improvements. A visual difference alone is not a failed requirement.
 5. Confirm unclear ownership or conflicting criteria before editing. Leave deferred work alone. Use a separate branch and preserve teammates’ edits and access checks.
 6. Test with isolated sample data. Keep secrets, personal records and private links out of prompts and reports. Never test against a live database.
 7. Report changed files, tests and evidence. Mark each criterion passed, failed or untested. Get explicit permission before committing, pushing, merging, publishing or updating Jira.
-8. Use the published task status. Skip Fixed and Deferred items. For Partial items, work only on the remaining checks. For Decision items, clarify scope before coding. Local checks do not change team status.
+8. Use the published task status. Skip Fixed and Deferred items. Describe Partial and Decision items as historical QA notes. Do not start new work. Local checks do not change team status.
 9. Keep the original pass conditions when summarizing. Match each one to evidence on the merged version. Record missing checks and separate related improvements. A merged PR or closed ticket alone cannot prove a fix.
 
-Sprint 3 · 24 Jira tickets · 22 Done · 2 remaining · all Medium
-Only SCRUM-53 (In Review) and SCRUM-57 (In Progress) remain with Dominic. Names identify ticket scope only. WL notes are audit evidence, not assignments. SRS decision owners clarify requirements. Reference items have no Sprint 3 assignment.
+Sprint 3 closed · 31 Dec 2026 · 24/24 Jira tickets Done
+Jira shows no remaining Sprint 3 tickets for any teammate. The team’s Notion checklist also marks the sprint demo and review complete. Those are separate from the 24 tickets. Names identify ticket scope only. WL notes are audit evidence, not assignments. SRS decision owners clarify requirements. Reference items have no Sprint 3 assignment.
 
 ## Ahron
 SCRUM-58 · Verification queue · Done
@@ -29,11 +32,11 @@ SCRUM-62 · Independent section progress (AC2–4) · Done
 SCRUM-68 · Use stored lab data · Done
 
 ## Dominic
-SCRUM-53 · Admin dashboard metrics · In Review
+SCRUM-53 · Admin dashboard metrics · Done
 SCRUM-54 · Verification preview and shortcuts · Done
 SCRUM-55 · Request trends · Done
 SCRUM-56 · Recent audit events · Done
-SCRUM-57 · Analyst counts and pinned returns · In Progress
+SCRUM-57 · Analyst counts and pinned returns · Done
 
 ## Ilon
 SCRUM-60 · Return with remarks · Done
@@ -82,20 +85,20 @@ WL-21 · Fixed · Build the administrator dashboard
 SCRUM-54 · Done / Ticket contact · Dominic / Medium
 SRS · No direct criterion identified
 Jira · SCRUM-54 · Preview and shortcuts. SCRUM-53 covers KPIs and SCRUM-55/56 cover chart and activity
-Codex recommendation · Check KPI acceptance separately. SCRUM-53 was In Review.
+Codex recommendation · SCRUM-53 is Done. The return-count window is a separate QA question.
 QA notes and checks · Cards, verification preview, report shortcuts, volume chart and recent activity are live. The obsolete availability labels were removed. SCRUM-54, 55 and 56 are Done. Keep the separate KPI decision in WL-36.
 Screens — 29
 
 WL-28 · Partial · Add analyst totals and pinned returns
-SCRUM-57 · In Progress / Ticket contact · Dominic / Medium
+SCRUM-57 · Done / Ticket contact · Dominic / Medium
 SRS · No direct criterion identified
 Jira · SCRUM-57 · Four section counts and pinned returns required
 Codex recommendation · Check both sections. Status tabs alone do not satisfy the summary requirement.
-QA notes and checks · Submitted status counts, correction remarks and the Fix results action exist. Add four section totals and pin returned work. Check one return, no returns and section isolation.
+QA notes and checks · Status tabs and correction remarks exist. SCRUM-57 is Done in Jira. The reviewed worklist still lacks the four section counts and pinned returns. WL-28 stays Partial. Retest each section with and without returns.
 Screens — 20, 20b
 
 WL-36 · Decision · Confirm which open returns the dashboard counts
-SCRUM-53 · In Review / Ticket contact · Dominic / Medium
+SCRUM-53 · Done / Ticket contact · Dominic / Medium
 SRS · No direct criterion identified
 Jira · SCRUM-53 · Returned count on dashboard KPIs
 Codex recommendation · Agree the time window. The ticket does not specify a Monday cutoff.
