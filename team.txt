@@ -2,7 +2,7 @@ WaterLab team audit · https://auauron.github.io/waterlab-audit/
 Earlier QA review · 31 Dec 2026 · Sprint 3 · original sprint snapshot · 564 automated tests passed
 18 scenarios · 15 passed · 2 defects · 1 unfinished story. Demo data only.
 Start with WL-37 (Dominic), WL-35 (Lance) and WL-28 (Dominic). All leads and reviewers are suggestions. Deferred leads coordinate scope only.
-Desktop QA covers all 24 routes. WL-34 concerns legacy demo data only. WL-01 passed on merged code with demo data. 9 fixed · 14 partial · 6 open · 4 decisions · 5 deferred. WL-06 and WL-19 passed. WL-15 and WL-22 still need confirmation.
+Desktop QA covers all 24 routes. WL-34 concerns legacy demo data only. WL-01 passed on merged code with demo data. 11 fixed · 12 partial · 6 open · 4 decisions · 5 deferred. WL-06 and WL-19 passed. WL-15 and WL-22 passed for the agreed scope. Released results stay locked pending client clarification.
 QA report · https://auauron.github.io/waterlab-audit/quality/
 
 AI rules
@@ -25,9 +25,9 @@ Lead — Ahron | Review — Ilon | SCRUM-33 · Done
 Each Records search now verifies the staff session once and reuses that identity for permissions and data access within that request only. All six tested searches and lookups used one session check each. Separate users, disabled accounts, denied access, audit history and section restrictions were checked with demo data. See WL-05 for navigation.
 Screens — 43
 
-WL-22 · Partial · High · Finish Edit Records scope and audit checks
+WL-22 · Fixed · High · Finish Edit Records scope and audit checks
 Lead — Ahron | Review — Ilon | SCRUM-46 · Done
-Customer edits, unchanged values, stale and unauthorized writes checked. In temporary tables a failed audit insert rolled back the edit. Two changed fields produced two history entries. Confirm request and result editing authority and reverification rules before extending scope.
+Implemented the agreed scope. Admins can correct customer details and pre-test collection fields with a reason. Return results to the analyst with remarks. Resubmission requires fresh verification and a field-level audit trail (FR-045 to FR-047, FR-056 to FR-058, SCRUM-46, 60 and 61). Isolated rollback checks passed. The pre-test cutoff and reasons for ordinary edits are project rules. Released results stay locked pending client clarification under OI-07. OI-11 covers audit access and history.
 Screens — 34a, 34, 34b, 33
 
 WL-06 · Fixed · Medium · Check interrupted background navigation
@@ -35,9 +35,9 @@ Lead — Ahron | Review — Yosef | SCRUM-33 · Done
 Three interrupted navigations reached the intended page. Canceled requests were distinguishable from failures. Expired cookies, sign-out and revoked sessions returned to login. A denied role saw no records. Local desktop checks passed.
 Screens — 00, 43
 
-WL-15 · Partial · Medium · Review design changes against current acceptance criteria
+WL-15 · Fixed · Medium · Review design changes against current acceptance criteria
 Lead — Ahron | Review — Yosef | SCRUM-52 · Done
-Reviewed all 24 routes with desktop captures, saved screen references and selected acceptance criteria. Confirm current Figma changes and remaining team decisions.
+Desktop review completed for 24 routes using Jira acceptance criteria and saved Figma and LinProto references. Retain useful workflow changes. Live Figma was unavailable. This review does not close separately tracked defects.
 
 WL-19 · Fixed · Medium · Finish verification and audit UI checks
 Lead — Ahron | Review — Ilon | SCRUM-58 · Done
