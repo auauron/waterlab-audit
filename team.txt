@@ -1,12 +1,11 @@
 WaterLab team audit · https://auauron.github.io/waterlab-audit/
 Earlier QA review · 31 Dec 2026 · Sprint 3 · original sprint snapshot · 564 automated tests passed
 18 scenarios · 15 passed · 2 defects · 1 unfinished story. Demo data only.
-Codex suggests starting with WL-37, WL-35 and WL-28. Confirm scope first.
 Desktop QA covers all 24 routes. WL-34 concerns legacy demo data only. WL-01 passed on merged code with demo data. 11 fixed · 12 partial · 6 open · 4 decisions · 5 deferred. WL-06 and WL-19 passed. WL-15 and WL-22 passed for the agreed scope. Released results stay locked pending client clarification.
 QA report · https://auauron.github.io/waterlab-audit/quality/
 
 AI rules
-1. Ask for the teammate’s name or WL number if missing. Check the SRS and Jira scope before editing. Codex suggestions and QA checks are optional unless separately approved. Flag conflicts and confirm ownership.
+1. Ask for the teammate’s name or WL number if missing. Use only Sprint 3 Jira criteria and the SRS. Never assign WL notes, reviewer suggestions or SRS decisions as coding work. Skip references and closed tickets. Do not plan another sprint.
 2. Read AGENTS.md first. Explain your plan and wait for approval before project actions. Ask again if scope changes.
 3. Check current code against the latest Jira acceptance criteria. If you lack access, ask for the relevant criteria with private details removed.
 4. Use Figma and LinProto as guides. Keep useful UI improvements. A visual difference alone is not a failed requirement.
@@ -16,121 +15,71 @@ AI rules
 8. Use the published task status. Skip Fixed and Deferred items. For Partial items, work only on the remaining checks. For Decision items, clarify scope before coding. Local checks do not change team status.
 9. Keep the original pass conditions when summarizing. Match each one to evidence on the merged version. Record missing checks and separate related improvements. A merged PR or closed ticket alone cannot prove a fix.
 
-Audit by linked Jira assignee
-Names and priorities come from the linked Jira ticket only. All 33 linked items have Medium priority. Five have no dedicated ticket. WL numbers, review suggestions, phases and completion states belong to this audit. A related ticket does not assign extra work.
+Sprint 3 · 24 Jira tickets · 22 Done · 2 remaining · all Medium
+Only SCRUM-53 (In Review) and SCRUM-57 (In Progress) remain with Dominic. Names identify ticket scope only. WL notes are audit evidence, not assignments. SRS decision owners clarify requirements. Reference items have no Sprint 3 assignment.
 
 ## Ahron
+SCRUM-58 · Verification queue · Done
+SCRUM-59 · Review and approve results · Done
+SCRUM-63 · Verify and release permissions · Done
 
-WL-01 · Fixed · Verify staff identity once per request
-SCRUM-33 · Done / Jira assignee · Ahron / Jira priority · Medium / Suggested reviewer · Ilon
-SRS · FR-041/043 · Sign-in and authorization
-Jira · SCRUM-33 · Session handling
-Codex recommendation · Reuse identity per API request. Six API checks passed. Whole-page navigation was outside this test.
-QA notes and checks · Each Records search now verifies the staff session once and reuses that identity for permissions and data access within that request only. All six tested searches and lookups used one session check each. Separate users, disabled accounts, denied access, audit history and section restrictions were checked with demo data. See WL-05 for navigation.
-Screens — 43
+## Ashley
+SCRUM-61 · Resubmit and reverify · Done
+SCRUM-62 · Independent section progress (AC2–4) · Done
+SCRUM-68 · Use stored lab data · Done
 
-WL-06 · Fixed · Check interrupted background navigation
-SCRUM-33 · Done / Jira assignee · Ahron / Jira priority · Medium / Suggested reviewer · Yosef
-SRS · FR-041–044 · Authentication and access
-Jira · SCRUM-33 · Sessions, plus SCRUM-34 access checks
-Codex recommendation · Separate cancellations from failures in navigation tests.
-QA notes and checks · Three interrupted navigations reached the intended page. Canceled requests were distinguishable from failures. Expired cookies, sign-out and revoked sessions returned to login. A denied role saw no records. Local desktop checks passed.
-Screens — 00, 43
+## Dominic
+SCRUM-53 · Admin dashboard metrics · In Review
+SCRUM-54 · Verification preview and shortcuts · Done
+SCRUM-55 · Request trends · Done
+SCRUM-56 · Recent audit events · Done
+SCRUM-57 · Analyst counts and pinned returns · In Progress
+
+## Ilon
+SCRUM-60 · Return with remarks · Done
+SCRUM-69 · Transition integration tests · Done
+SCRUM-70 · Income filters · Done
+SCRUM-71 · Export and branded printing · Done
+
+## Lance
+SCRUM-64 · Find releasable requests · Done
+SCRUM-65 · Record release details · Done
+SCRUM-66 · Print verified reports · Done
+SCRUM-67 · Use stored sample requests · Done
+
+## Yosef
+SCRUM-48 · Receiving metrics and daily table · Done
+SCRUM-49 · Unpaid and release queues · Done
+SCRUM-50 · Collections and quick actions · Done
+SCRUM-51 · Filtered dashboard links · Done
+SCRUM-52 · Dashboard states and role header · Done
+
+Audit notes by related ticket · no additional assignments
+
+### Ahron
 
 WL-19 · Fixed · Finish verification and audit UI checks
-SCRUM-58 · Done / Jira assignee · Ahron / Jira priority · Medium / Suggested reviewer · Ilon
+SCRUM-58 · Done / Ticket contact · Ahron / Medium
 SRS · No direct criterion identified
 Jira · SCRUM-58 · Verification queue only. SCRUM-46 and SCRUM-59/60 cover audit and verification actions
 Codex recommendation · Pill layout, keyboard focus and reviewer wording are UI choices.
 QA notes and checks · Queue filtering and empty states, reviewer labels, long remarks and account menu placement passed. Audit filters fit one row at 1280 px. Keyboard focus now stays on the selected event after filtering and Back. Clear resets All.
 Screens — 30, 31, 33
 
-WL-22 · Fixed · Finish Edit Records scope and audit checks
-SCRUM-46 · Done / Jira assignee · Ahron / Jira priority · Medium / Suggested reviewer · Ilon
-SRS · FR-045–047 and FR-056–058 · Protected field history, rollback, return remarks and reverification
-Jira · SCRUM-46 · Audited edits, plus SCRUM-60/61 for corrections
-Team decision · Ordinary edit reasons, pre-test cutoff and the interim released-result lock are project rules. OI-07 needs client clarification. OI-11 concerns audit history.
-QA notes and checks · Implemented the agreed scope. Admins can correct customer details and pre-test collection fields with a reason. Return results to the analyst with remarks. Resubmission requires fresh verification and a field-level audit trail (FR-045 to FR-047, FR-056 to FR-058, SCRUM-46, 60 and 61). Isolated rollback checks passed. The pre-test cutoff and reasons for ordinary edits are project rules. Released results stay locked pending client clarification under OI-07. OI-11 covers audit access and history.
-Screens — 34a, 34, 34b, 33
-
-WL-29 · Deferred · Clarify price maintenance and the passcode screen
-SCRUM-34 · Done / Jira assignee · Ahron / Jira priority · Medium / Suggested reviewer · Ilon
-SRS · FR-052/053 and OI-13 · Price changes require passcode protection
-Jira · SCRUM-34 · AC7 requires protection. SCRUM-39 excludes editor development
-Codex recommendation · Confirm editor scope separately. Deferral is an audit suggestion only.
-QA notes and checks · Pricing calculations exclude editing. Permission alone does not define an editor. Confirm ownership and approval before checking the prompt and role restrictions.
-Screens — 39, 39m
-
-## Ashley
-
-WL-03 · Partial · Load only the visible analyst worklist rows
-SCRUM-68 · Done / Jira assignee · Ashley / Jira priority · Medium / Suggested reviewer · Ilon
-SRS · No direct criterion identified
-Jira · SCRUM-68 · Lab validation and storage
-Codex recommendation · Page rows on the server. Remeasure the payload because the historical size lacks a trace.
-QA notes and checks · Query improvements landed. Limit the database query to visible rows and required totals. Test ordering, filters, separate sections and combined requests. Compare payloads at 10,000 requests using a fresh baseline.
-Screens — 20, 20b
-
-WL-12 · Open · Correct received and submitted dates
-SCRUM-42 · Done / Jira assignee · Ashley / Jira priority · Medium / Suggested reviewer · Lance
-SRS · No direct criterion identified
-Jira · SCRUM-42 · Result entry and required fields
-Codex recommendation · Check actual receipt and submission dates independently. This follows a display finding.
-QA notes and checks · Test a sample received the day after collection. The worklist used the sample date and result entry showed a premature submission date. Show actual receipt and leave submission blank until results exist. Check both sections and resubmissions.
-Screens — 20, 20b, 21, 22
-
-WL-18 · Partial · Finish analyst worklist and entry checks
-SCRUM-68 · Done / Jira assignee · Ashley / Jira priority · Medium / Suggested reviewer · Dominic
-SRS · DR-025/026 · Label identity
-Jira · SCRUM-68 · Lab data and validation, also SCRUM-42/57
-Codex recommendation · Test dialogs and date labels. No seven-day filter or duplicate ID columns were established as requirements.
-QA notes and checks · Screens 20–22. Label ID is present. Check the displayed date labels. Check both result dialogs by keyboard and mouse. See WL-12 for dates.
-Screens — 20, 20b, 21, 22
+### Ashley
 
 WL-31 · Decision · Document the combined verification decision
-SCRUM-62 · Done / Jira assignee · Ashley / Jira priority · Medium / Suggested reviewer · Ilon
+SCRUM-62 · Done / Ticket contact · Ashley / Medium
 SRS · FR-054/055 · Independent section progress
 Jira · SCRUM-62 · AC2–4 support independent progress despite the conflicting title
 Codex recommendation · Correct the title. Treat legacy data separately.
 QA notes and checks · SCRUM-62 is Done. Confirm the agreed rule with the team because the title and written criteria differ. Compare separate sample IDs with one combined legacy ID. Check each section independently before proposing changes.
 Screens — 31, 31b
 
-WL-33 · Partial · Check recovery after a lost submission
-SCRUM-42 · Done / Jira assignee · Ashley / Jira priority · Medium / Suggested reviewer · Ahron
-SRS · No direct criterion identified
-Jira · SCRUM-42 · Result entry and validation
-Codex recommendation · Test a dropped connection separately. Rejected saves retained edits in the component test.
-QA notes and checks · The rejected submission test preserves analyst edits. Reproduce interrupted network delivery separately and check retained values and retry behavior.
-Screens — 42
-
-## Dominic
-
-WL-02 · Open · Avoid a second request on initial Records load
-SCRUM-41 · Done / Jira assignee · Dominic / Jira priority · Medium / Suggested reviewer · Ahron
-SRS · FR-018 and NFR-001 · Search and response time
-Jira · SCRUM-41 · Request search and valid dates
-Codex recommendation · Measure initial load before moving it to the server. One automatic search alone does not prove duplication.
-QA notes and checks · Load the first Records results on the server without repeating the search on page open. Time the first usable row. Keep live filters, date validation, page changes, access checks and the 10-second timeout with Retry. WL-37 covers a second manual search.
-Screens — 02, 37, 41
-
-WL-08 · Open · Repeat the performance checks under concurrent load
-SCRUM-41 · Done / Jira assignee · Dominic / Jira priority · Medium / Suggested reviewer · Ilon
-SRS · NFR-001 · Three-second search target and ten-second timeout
-Jira · SCRUM-41 · Request search
-Codex recommendation · Run five workflows using N2 reference volumes. These volumes are test assumptions.
-QA notes and checks · Repeat five staff workflows across roles with 1,000 customers and 10,000 requests. Measure time to usable content on first and repeat visits, search failures, payload sizes and session reads. Record deployment differences.
-Screens — 02, 37
-
-WL-09 · Fixed · Verify report print layout on A4
-SCRUM-47 · Done / Jira assignee · Dominic / Jira priority · Medium / Suggested reviewer · Ahron
-SRS · FR-023 · Readable result templates
-Jira · SCRUM-47 · Reusable report templates
-Codex recommendation · A4 is a test choice. Only one Physical/Chemical sample passed. Printer acceptance remains separate.
-QA notes and checks · The verified Physical/Chemical sample fit one A4 page with both sign-offs, all results and no controls. An unverified sample was blocked. See WL-10 for additional report layouts and long tables.
-Screens — 23, 24, 24a
+### Dominic
 
 WL-21 · Fixed · Build the administrator dashboard
-SCRUM-54 · Done / Jira assignee · Dominic / Jira priority · Medium / Suggested reviewer · Ahron
+SCRUM-54 · Done / Ticket contact · Dominic / Medium
 SRS · No direct criterion identified
 Jira · SCRUM-54 · Preview and shortcuts. SCRUM-53 covers KPIs and SCRUM-55/56 cover chart and activity
 Codex recommendation · Check KPI acceptance separately. SCRUM-53 was In Review.
@@ -138,49 +87,25 @@ QA notes and checks · Cards, verification preview, report shortcuts, volume cha
 Screens — 29
 
 WL-28 · Partial · Add analyst totals and pinned returns
-SCRUM-57 · In Progress / Jira assignee · Dominic / Jira priority · Medium / Suggested reviewer · Ashley
+SCRUM-57 · In Progress / Ticket contact · Dominic / Medium
 SRS · No direct criterion identified
 Jira · SCRUM-57 · Four section counts and pinned returns required
 Codex recommendation · Check both sections. Status tabs alone do not satisfy the summary requirement.
 QA notes and checks · Submitted status counts, correction remarks and the Fix results action exist. Add four section totals and pin returned work. Check one return, no returns and section isolation.
 Screens — 20, 20b
 
-WL-34 · Decision · Confirm scope for legacy demo records
-SCRUM-41 · Done / Jira assignee · Dominic / Jira priority · Medium / Suggested reviewer · Yosef
-SRS · FR-018 and FR-054/055 · Search and separate section progress
-Jira · SCRUM-41 · Request search, also SCRUM-62 for section progress
-Codex recommendation · Decide legacy support separately. Current split IDs displayed correctly.
-QA notes and checks · Current intake creates separate PC and BC IDs and both display correctly. Only the older combined demo record has a list/detail mismatch. Agree whether historical support is required before changing code.
-Screens — 02, 37
-
 WL-36 · Decision · Confirm which open returns the dashboard counts
-SCRUM-53 · In Review / Jira assignee · Dominic / Jira priority · Medium / Suggested reviewer · Ahron
+SCRUM-53 · In Review / Ticket contact · Dominic / Medium
 SRS · No direct criterion identified
 Jira · SCRUM-53 · Returned count on dashboard KPIs
 Codex recommendation · Agree the time window. The ticket does not specify a Monday cutoff.
 QA notes and checks · The card counts unresolved returns since Monday. Confirm whether older open returns should count. Test an older return, one from this week and a resolved item. Match the label, count and linked list to the agreed rule.
 Screens — 29
 
-WL-37 · Open · Prevent stale results and duplicate searches
-SCRUM-41 · Done / Jira assignee · Dominic / Jira priority · Medium / Suggested reviewer · Ahron
-SRS · FR-018 · Request search
-Jira · SCRUM-41 · Request search and date validation
-Codex recommendation · Block stale navigation. Whether explicit Search repeats a query is a product choice.
-QA notes and checks · Block stale View actions while results load. With a delayed search for a missing name, an old request still opens. Avoid duplicate requests when pressing Search after automatic results. Preserve Retry and changed filters.
-Screens — 02, 37
-
-## Ilon
-
-WL-04 · Partial · Measure the lab query improvements
-SCRUM-31 · Done / Jira assignee · Ilon / Jira priority · Medium / Suggested reviewer · Ashley
-SRS · No direct criterion identified
-Jira · SCRUM-31 · Database schema
-Codex recommendation · Compare query plans and timings before adding indexes.
-QA notes and checks · Review both sections at the same scale. Compare query plans and timings, batch staff names for visible rows and measure any proposed index before and after. Preserve totals, ordering, labels and staff access. Share results with Ashley.
-Screens — 20, 20b
+### Ilon
 
 WL-14 · Partial · Finish transition checks for combined sections
-SCRUM-69 · Done / Jira assignee · Ilon / Jira priority · Medium / Suggested reviewer · Ahron
+SCRUM-69 · Done / Ticket contact · Ilon / Medium
 SRS · FR-027–034 and FR-056–058 · Verification, correction and release
 Jira · SCRUM-69 · Integration tests for transitions
 Codex recommendation · Separate current split requests from optional historical combined cases.
@@ -188,7 +113,7 @@ QA notes and checks · Correction, two rounds, approval and one release after co
 Screens — 31, 31b, 31m, 31bm
 
 WL-24 · Fixed · Verify income filters, totals and branded export
-SCRUM-70 · Done / Jira assignee · Ilon / Jira priority · Medium / Suggested reviewer · Dominic
+SCRUM-70 · Done / Ticket contact · Ilon / Medium
 SRS · FR-037/038 · Income filtering and empty state
 Jira · SCRUM-70 · Income filters, plus SCRUM-71 for exports
 Codex recommendation · Check workbook parity separately from missing SRS filters in WL-38.
@@ -196,25 +121,17 @@ QA notes and checks · Nine income workbooks matched displayed payment totals ac
 Screens — 32
 
 WL-32 · Partial · Confirm income export and print acceptance
-SCRUM-71 · Done / Jira assignee · Ilon / Jira priority · Medium / Suggested reviewer · Dominic
+SCRUM-71 · Done / Ticket contact · Ilon / Medium
 SRS · OI-10 · Confirm output preferences
 Jira · SCRUM-71 · Export parity, zero totals, branding and generation failure
 Codex recommendation · Confirm format and watermark scope with the client.
 QA notes and checks · Empty and filtered workbooks, branded printing and simulated export failure passed. No file downloaded on failure. Obtain client confirmation of export format and watermark scope.
 Screens — 32
 
-WL-38 · Decision · Reconcile income filter requirements
-SCRUM-70 · Done / Jira assignee · Ilon / Jira priority · Medium / Suggested reviewer · Ahron
-SRS · FR-037 · Period, test or parameter, and customer
-Jira · SCRUM-70 · Analysis and ownership filters
-Codex recommendation · Reconcile the SRS gap with the narrower ticket. Ownership cannot substitute for customer or parameter.
-QA notes and checks · The sprint specifies analysis and ownership. The broader requirements also mention customer and parameter filters. Confirm scope with the team before adding filters. Keep the completed sprint totals separate.
-Screens — 32
-
-## Lance
+### Lance
 
 WL-10 · Partial · Check all four final report outputs
-SCRUM-66 · Done / Jira assignee · Lance / Jira priority · Medium / Suggested reviewer · Dominic
+SCRUM-66 · Done / Ticket contact · Lance / Medium
 SRS · FR-031–032 · Verified final reports
 Jira · SCRUM-66 · Print at release
 Codex recommendation · Test both current types. Only include legacy combined variants if supported. A4 is a test choice.
@@ -222,64 +139,25 @@ QA notes and checks · From Release, print physical/chemical, bacteriological an
 Screens — 15, 23, 24, 24a
 
 WL-11 · Fixed · Verify slow report recovery
-SCRUM-66 · Done / Jira assignee · Lance / Jira priority · Medium / Suggested reviewer · Ahron
+SCRUM-66 · Done / Ticket contact · Lance / Medium
 SRS · NFR-002 · Timeout, recovery and data integrity
 Jira · SCRUM-66 · Final report printing
 Codex recommendation · Repeat across outputs. A forced timeout with one sample cannot establish the 95% target.
 QA notes and checks · A forced delay showed the 15-second timeout. Try again restored the saved report with no report-data writes. All 20 normal local PC report loads reached the sign-off area in 536–842 ms. Production performance remains unmeasured.
 Screens — 15, 24
 
-WL-13 · Fixed · Show the saved request timeline
-SCRUM-67 · Done / Jira assignee · Lance / Jira priority · Medium / Suggested reviewer · Ashley
-SRS · FR-029 · Request history
-Jira · SCRUM-67 · Replace mock request data
-Codex recommendation · Displaying the stored timeline is a UI choice.
-QA notes and checks · A corrected request showed recorded receipt, payment, test start, both submission rounds, correction, approval and release. Missing times were labeled without inventing dates.
-Screens — 16
-
-WL-17 · Partial · Finish the payment, label and release review
-SCRUM-45 · Done / Jira assignee · Lance / Jira priority · Medium / Suggested reviewer · Yosef
-SRS · FR-013–017 and FR-033–034 · Payments, labels and release
-Jira · SCRUM-45 · Temporary receipts only. Also see SCRUM-40/44/64/65
-Codex recommendation · Test physical labels separately from receipt and payment checks.
-QA notes and checks · Screens 12–15. Sample intake, payment, underpayment rejection, label previews, receipt action and side-by-side release passed. Check split payments, printing, physical label dimensions and the two-column form at laptop width.
-Screens — 12, 13, 14, 15
-
 WL-35 · Open · Refresh the queue after a duplicate release
-SCRUM-65 · Done / Jira assignee · Lance / Jira priority · Medium / Suggested reviewer · Ilon
+SCRUM-65 · Done / Ticket contact · Lance / Medium
 SRS · FR-033/034 · Release records
 Jira · SCRUM-65 · Record release details
 Codex recommendation · Refresh the losing session. The queue was stale but no duplicate release was saved.
 QA notes and checks · Open the same eligible request in two demo sessions and submit both. Only one release was saved, but the losing list still showed Ready. Refresh the list after a status change. Retest both tabs with one release and one audit event.
 Screens — 15
 
-## Yosef
-
-WL-05 · Partial · Measure dashboard prefetch and next-click time
-SCRUM-52 · Done / Jira assignee · Yosef / Jira priority · Medium / Suggested reviewer · Ahron
-SRS · No direct criterion identified
-Jira · SCRUM-52 · Dashboard states and role header
-Codex recommendation · Measure prefetch and click latency again. The original background request count is unverified.
-QA notes and checks · Selective loading and row-link tests passed. Repeat the same dashboard journey with a fresh baseline. Record background requests, session reads and next-click time before and after. Keep useful preloading where it improves navigation.
-Screens — 10
-
-WL-07 · Open · Show immediate sidebar navigation feedback
-SCRUM-52 · Done / Jira assignee · Yosef / Jira priority · Medium / Suggested reviewer · Ahron
-SRS · No direct criterion identified
-Jira · SCRUM-52 · Dashboard states and role header
-Codex recommendation · Show the pending sidebar destination and preserve keyboard focus.
-QA notes and checks · Indicate which destination is pending, retain keyboard focus and clear the indicator on success, cancellation or error.
-Screens — 10
-
-WL-15 · Fixed · Review design changes against current acceptance criteria
-SCRUM-52 · Done / Jira assignee · Yosef / Jira priority · Medium / Suggested reviewer · Ahron
-SRS · No direct criterion identified
-Jira · SCRUM-52 · Dashboard states and role header only
-Team decision · Ahron coordinated desktop review across 24 routes. Saved designs were guides. Live Figma comparison was unavailable.
-QA notes and checks · Desktop review completed for 24 routes using Jira acceptance criteria and saved Figma and LinProto references. Retain useful workflow changes. Live Figma was unavailable. This review does not close separately tracked defects.
+### Yosef
 
 WL-16 · Partial · Review receiving and customer screens
-SCRUM-49 · Done / Jira assignee · Yosef / Jira priority · Medium / Suggested reviewer · Lance
+SCRUM-49 · Done / Ticket contact · Yosef / Medium
 SRS · FR-001–006 · Customer intake
 Jira · SCRUM-49 · Receiving queues, also SCRUM-35/36/48/50 for related screens
 Codex recommendation · Confirm the arrangement with staff. Feedback is separate under FR-060.
@@ -287,25 +165,144 @@ QA notes and checks · Receiving quick actions, recent customers, search and que
 Screens — 10, 11, 12a, 18
 
 WL-27 · Partial · Complete dashboard links across roles
-SCRUM-51 · Done / Jira assignee · Yosef / Jira priority · Medium / Suggested reviewer · Ahron
+SCRUM-51 · Done / Ticket contact · Yosef / Medium
 SRS · No direct criterion identified
 Jira · SCRUM-51 · Pre-filtered dashboard links with matching counts
 Codex recommendation · Repeat Receiving checks across roles even though the ticket is Done.
 QA notes and checks · Four Receiving counts matched filtered lists. Collections opened the eight payments behind the displayed amount. Analyst access was denied. Confirm the matching Admin and Analyst link rules.
 Screens — 10, 20, 29
 
-## Unassigned
+### Reference
+
+WL-01 · Fixed · Verify staff identity once per request
+Reference only · No Sprint 3 assignment
+SRS · FR-041/043 · Sign-in and authorization
+Jira · SCRUM-33 · Session handling
+Codex recommendation · Reuse identity per API request. Six API checks passed. Whole-page navigation was outside this test.
+QA notes and checks · Each Records search now verifies the staff session once and reuses that identity for permissions and data access within that request only. All six tested searches and lookups used one session check each. Separate users, disabled accounts, denied access, audit history and section restrictions were checked with demo data. See WL-05 for navigation.
+Screens — 43
+
+WL-02 · Open · Avoid a second request on initial Records load
+Reference only · No Sprint 3 assignment
+SRS · FR-018 and NFR-001 · Search and response time
+Jira · SCRUM-41 · Request search and valid dates
+Codex recommendation · Measure initial load before moving it to the server. One automatic search alone does not prove duplication.
+QA notes and checks · Load the first Records results on the server without repeating the search on page open. Time the first usable row. Keep live filters, date validation, page changes, access checks and the 10-second timeout with Retry. WL-37 covers a second manual search.
+Screens — 02, 37, 41
+
+WL-03 · Partial · Load only the visible analyst worklist rows
+Reference only · No Sprint 3 assignment
+SRS · No direct criterion identified
+Jira · SCRUM-68 · Lab validation and storage
+Codex recommendation · Page rows on the server. Remeasure the payload because the historical size lacks a trace.
+QA notes and checks · Query improvements landed. Limit the database query to visible rows and required totals. Test ordering, filters, separate sections and combined requests. Compare payloads at 10,000 requests using a fresh baseline.
+Screens — 20, 20b
+
+WL-04 · Partial · Measure the lab query improvements
+Reference only · No Sprint 3 assignment
+SRS · No direct criterion identified
+Jira · SCRUM-31 · Database schema
+Codex recommendation · Compare query plans and timings before adding indexes.
+QA notes and checks · Review both sections at the same scale. Compare query plans and timings, batch staff names for visible rows and measure any proposed index before and after. Preserve totals, ordering, labels and staff access. Share results with Ashley.
+Screens — 20, 20b
+
+WL-05 · Partial · Measure dashboard prefetch and next-click time
+Reference only · No Sprint 3 assignment
+SRS · No direct criterion identified
+Jira · SCRUM-52 · Dashboard states and role header
+Codex recommendation · Measure prefetch and click latency again. The original background request count is unverified.
+QA notes and checks · Selective loading and row-link tests passed. Repeat the same dashboard journey with a fresh baseline. Record background requests, session reads and next-click time before and after. Keep useful preloading where it improves navigation.
+Screens — 10
+
+WL-06 · Fixed · Check interrupted background navigation
+Reference only · No Sprint 3 assignment
+SRS · FR-041–044 · Authentication and access
+Jira · SCRUM-33 · Sessions, plus SCRUM-34 access checks
+Codex recommendation · Separate cancellations from failures in navigation tests.
+QA notes and checks · Three interrupted navigations reached the intended page. Canceled requests were distinguishable from failures. Expired cookies, sign-out and revoked sessions returned to login. A denied role saw no records. Local desktop checks passed.
+Screens — 00, 43
+
+WL-07 · Open · Show immediate sidebar navigation feedback
+Reference only · No Sprint 3 assignment
+SRS · No direct criterion identified
+Jira · SCRUM-52 · Dashboard states and role header
+Codex recommendation · Show the pending sidebar destination and preserve keyboard focus.
+QA notes and checks · Indicate which destination is pending, retain keyboard focus and clear the indicator on success, cancellation or error.
+Screens — 10
+
+WL-08 · Open · Repeat the performance checks under concurrent load
+Reference only · No Sprint 3 assignment
+SRS · NFR-001 · Three-second search target and ten-second timeout
+Jira · SCRUM-41 · Request search
+Codex recommendation · Run five workflows using N2 reference volumes. These volumes are test assumptions.
+QA notes and checks · Repeat five staff workflows across roles with 1,000 customers and 10,000 requests. Measure time to usable content on first and repeat visits, search failures, payload sizes and session reads. Record deployment differences.
+Screens — 02, 37
+
+WL-09 · Fixed · Verify report print layout on A4
+Reference only · No Sprint 3 assignment
+SRS · FR-023 · Readable result templates
+Jira · SCRUM-47 · Reusable report templates
+Codex recommendation · A4 is a test choice. Only one Physical/Chemical sample passed. Printer acceptance remains separate.
+QA notes and checks · The verified Physical/Chemical sample fit one A4 page with both sign-offs, all results and no controls. An unverified sample was blocked. See WL-10 for additional report layouts and long tables.
+Screens — 23, 24, 24a
+
+WL-12 · Open · Correct received and submitted dates
+Reference only · No Sprint 3 assignment
+SRS · No direct criterion identified
+Jira · SCRUM-42 · Result entry and required fields
+Codex recommendation · Check actual receipt and submission dates independently. This follows a display finding.
+QA notes and checks · Test a sample received the day after collection. The worklist used the sample date and result entry showed a premature submission date. Show actual receipt and leave submission blank until results exist. Check both sections and resubmissions.
+Screens — 20, 20b, 21, 22
+
+WL-13 · Fixed · Show the saved request timeline
+Reference only · No Sprint 3 assignment
+SRS · FR-029 · Request history
+Jira · SCRUM-67 · Replace mock request data
+Codex recommendation · Displaying the stored timeline is a UI choice.
+QA notes and checks · A corrected request showed recorded receipt, payment, test start, both submission rounds, correction, approval and release. Missing times were labeled without inventing dates.
+Screens — 16
+
+WL-15 · Fixed · Review design changes against current acceptance criteria
+Reference only · No Sprint 3 assignment
+SRS · No direct criterion identified
+Jira · SCRUM-52 · Dashboard states and role header only
+Team decision · Ahron coordinated desktop review across 24 routes. Saved designs were guides. Live Figma comparison was unavailable.
+QA notes and checks · Desktop review completed for 24 routes using Jira acceptance criteria and saved Figma and LinProto references. Retain useful workflow changes. Live Figma was unavailable. This review does not close separately tracked defects.
+
+WL-17 · Partial · Finish the payment, label and release review
+Reference only · No Sprint 3 assignment
+SRS · FR-013–017 and FR-033–034 · Payments, labels and release
+Jira · SCRUM-45 · Temporary receipts only. Also see SCRUM-40/44/64/65
+Codex recommendation · Test physical labels separately from receipt and payment checks.
+QA notes and checks · Screens 12–15. Sample intake, payment, underpayment rejection, label previews, receipt action and side-by-side release passed. Check split payments, printing, physical label dimensions and the two-column form at laptop width.
+Screens — 12, 13, 14, 15
+
+WL-18 · Partial · Finish analyst worklist and entry checks
+Reference only · No Sprint 3 assignment
+SRS · DR-025/026 · Label identity
+Jira · SCRUM-68 · Lab data and validation, also SCRUM-42/57
+Codex recommendation · Test dialogs and date labels. No seven-day filter or duplicate ID columns were established as requirements.
+QA notes and checks · Screens 20–22. Label ID is present. Check the displayed date labels. Check both result dialogs by keyboard and mouse. See WL-12 for dates.
+Screens — 20, 20b, 21, 22
 
 WL-20 · Fixed · Document the supported production build
-No dedicated ticket / Unassigned / Unranked / Suggested reviewer · Dominic
+Reference only · No Sprint 3 assignment
 SRS · No direct criterion identified
 Jira · No dedicated ticket
 Codex recommendation · Keep build instructions current and rerun the production build after changes.
 QA notes and checks · The guide documents the supported default build. Production build, lint and earlier mouse checks passed. If the team requires Webpack, verify styling and retest confirmation dialogs with mouse and keyboard.
 Screens — 21, 22
 
+WL-22 · Fixed · Finish Edit Records scope and audit checks
+Reference only · No Sprint 3 assignment
+SRS · FR-045–047 and FR-056–058 · Protected field history, rollback, return remarks and reverification
+Jira · SCRUM-46 · Audited edits, plus SCRUM-60/61 for corrections
+Team decision · Ordinary edit reasons, pre-test cutoff and the interim released-result lock are project rules. OI-07 needs client clarification. OI-11 concerns audit history.
+QA notes and checks · Implemented the agreed scope. Admins can correct customer details and pre-test collection fields with a reason. Return results to the analyst with remarks. Resubmission requires fresh verification and a field-level audit trail (FR-045 to FR-047, FR-056 to FR-058, SCRUM-46, 60 and 61). Isolated rollback checks passed. The pre-test cutoff and reasons for ordinary edits are project rules. Released results stay locked pending client clarification under OI-07. OI-11 covers audit access and history.
+Screens — 34a, 34, 34b, 33
+
 WL-23 · Deferred · Agree scope for Users & Roles
-No dedicated ticket / Unassigned / Unranked / Suggested reviewer · Ilon
+Reference only · No Sprint 3 assignment
 SRS · FR-043/044 · Access control only
 Jira · SCRUM-34 covers access only
 Codex recommendation · Confirm an account editor separately. Its scope and deferral are proposals.
@@ -313,7 +310,7 @@ QA notes and checks · Confirm ownership and criteria for the admin-only list, a
 Screens — 35, 35a, 35b
 
 WL-25 · Deferred · Confirm future scope for Tests by Parameter
-No dedicated ticket / Unassigned / Unranked / Suggested reviewer · Ashley
+Reference only · No Sprint 3 assignment
 SRS · FR-035 · Results search only
 Jira · SCRUM-54 covers the placeholder
 Codex recommendation · Define a separate parameter report and its totals before implementation.
@@ -321,17 +318,56 @@ QA notes and checks · Confirm owner and acceptance criteria before implementati
 Screens — 36
 
 WL-26 · Deferred · Confirm future scope for Customer Transactions
-No dedicated ticket / Unassigned / Unranked / Suggested reviewer · Yosef
+Reference only · No Sprint 3 assignment
 SRS · FR-039/040 · Customer transactions and empty state
 Jira · SCRUM-54 covers the placeholder
 Codex recommendation · Plan the required report separately from the sprint placeholder.
 QA notes and checks · Confirm owner and acceptance criteria before implementation. Confirm ticket scope, then check customer selection, date filters, receipts and totals against saved records.
 Screens — 38
 
+WL-29 · Deferred · Price authorization and editor scope
+Reference only · No Sprint 3 assignment
+SRS · OI-13 is partially resolved. Ashley owns clarification of passcode procedures only. The client restricts authorization to one designated person.
+Jira · Earlier SCRUM-34 AC7 covered admin and passcode checks only. SCRUM-39 excluded building an editor.
+Sprint 3 · No editor ticket or assignee. The broader admin rule needs reconciliation with OI-13. No action this sprint.
+Screens — 39, 39m
+
 WL-30 · Deferred · Agree on both customer feedback screens
-No dedicated ticket / Unassigned / Unranked / Suggested reviewer · Yosef
+Reference only · No Sprint 3 assignment
 SRS · FR-060, IF-007 and OI-14 · Staff-facing QR for the external feedback form
 Jira · No dedicated ticket
 Codex recommendation · Printing, an admin link editor and deferral are proposals.
 QA notes and checks · Confirm whether receiving needs QR printing and whether admins maintain a feedback link. Agree on ownership and privacy requirements before development.
 Screens — 18, 18a
+
+WL-33 · Partial · Check recovery after a lost submission
+Reference only · No Sprint 3 assignment
+SRS · No direct criterion identified
+Jira · SCRUM-42 · Result entry and validation
+Codex recommendation · Test a dropped connection separately. Rejected saves retained edits in the component test.
+QA notes and checks · The rejected submission test preserves analyst edits. Reproduce interrupted network delivery separately and check retained values and retry behavior.
+Screens — 42
+
+WL-34 · Decision · Confirm scope for legacy demo records
+Reference only · No Sprint 3 assignment
+SRS · FR-018 and FR-054/055 · Search and separate section progress
+Jira · SCRUM-41 · Request search, also SCRUM-62 for section progress
+Codex recommendation · Decide legacy support separately. Current split IDs displayed correctly.
+QA notes and checks · Current intake creates separate PC and BC IDs and both display correctly. Only the older combined demo record has a list/detail mismatch. Agree whether historical support is required before changing code.
+Screens — 02, 37
+
+WL-37 · Open · Prevent stale results and duplicate searches
+Reference only · No Sprint 3 assignment
+SRS · FR-018 · Request search
+Jira · SCRUM-41 · Request search and date validation
+Codex recommendation · Block stale navigation. Whether explicit Search repeats a query is a product choice.
+QA notes and checks · Block stale View actions while results load. With a delayed search for a missing name, an old request still opens. Avoid duplicate requests when pressing Search after automatic results. Preserve Retry and changed filters.
+Screens — 02, 37
+
+WL-38 · Decision · Reconcile income filter requirements
+Reference only · No Sprint 3 assignment
+SRS · FR-037 · Period, test or parameter, and customer
+Jira · SCRUM-70 · Analysis and ownership filters
+Codex recommendation · Reconcile the SRS gap with the narrower ticket. Ownership cannot substitute for customer or parameter.
+QA notes and checks · The sprint specifies analysis and ownership. The broader requirements also mention customer and parameter filters. Confirm scope with the team before adding filters. Keep the completed sprint totals separate.
+Screens — 32
